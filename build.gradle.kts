@@ -1,9 +1,9 @@
 import java.util.Properties
 
 plugins {
-    id("io.freefair.lombok") version "8.10.2"
+    id("io.freefair.lombok") version "9.8.3"
     id("java-library")
-    id("org.springframework.boot") version "4.0.3" apply false
+    id("org.springframework.boot") version "4.2.1" apply false
     id("io.spring.dependency-management") version "1.1.7" apply false
     id("maven-publish")
     id("signing")
@@ -60,25 +60,26 @@ subprojects {
     // 依赖管理
     configure<io.spring.gradle.dependencymanagement.dsl.DependencyManagementExtension> {
         imports {
-            mavenBom("org.springframework.boot:spring-boot-dependencies:4.0.3")
-            mavenBom("org.springframework.cloud:spring-cloud-dependencies:2025.1.1")
+            mavenBom("org.springframework.boot:spring-boot-dependencies:4.2.1")
+            mavenBom("org.springframework.cloud:spring-cloud-dependencies:2026.0.1")
         }
         
         dependencies {
-            dependency("org.mapstruct:mapstruct:1.6.3")
-            dependency("org.mapstruct:mapstruct-processor:1.6.3")
-            dependency("com.mysql:mysql-connector-j:8.0.33")
-            dependency("org.projectlombok:lombok:1.18.30")
+            dependency("org.mapstruct:mapstruct:1.7.0")
+            dependency("org.mapstruct:mapstruct-processor:1.7.0")
+            dependency("com.mysql:mysql-connector-j:26.10.0")
+            dependency("org.projectlombok:lombok:1.18.48")
             dependency("jakarta.validation:jakarta.validation-api:3.1.1")
-            dependency("com.baomidou:mybatis-plus-spring-boot4-starter:3.5.16")
-            dependency("com.baomidou:mybatis-plus-jsqlparser:3.5.16")
-            dependency("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.13")
-            dependency("org.springdoc:springdoc-openapi-starter-webflux-ui:2.8.13")
-            dependency("io.minio:minio:8.6.0")
+            dependency("com.baomidou:mybatis-plus-spring-boot4-starter:3.5.19")
+            dependency("com.baomidou:mybatis-plus-jsqlparser:3.5.19")
+            dependency("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.1")
+            dependency("org.springdoc:springdoc-openapi-starter-webflux-ui:3.3.1")
+            dependency("io.minio:minio:9.0.4")
+            dependency("com.squareup.okhttp3:okhttp-jvm:5.5.1")
             dependency("io.jsonwebtoken:jjwt-api:0.13.0")
             dependency("io.jsonwebtoken:jjwt-impl:0.13.0")
             dependency("io.jsonwebtoken:jjwt-jackson:0.13.0")
-            dependency("jakarta.activation:jakarta.activation-api:2.1.0")
+            dependency("jakarta.activation:jakarta.activation-api:2.1.4")
         }
     }
     

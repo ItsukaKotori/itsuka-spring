@@ -1,9 +1,9 @@
 package org.itsuka.file.minio;
 
 import io.minio.*;
-import io.minio.http.Method;
-import io.minio.messages.Bucket;
+import io.minio.Http.Method;
 import io.minio.messages.Item;
+import io.minio.messages.ListAllMyBucketsResult;
 import lombok.RequiredArgsConstructor;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
@@ -52,7 +52,7 @@ public class MinioStorageClient {
                 PutObjectArgs.builder()
                         .bucket(bucketName)
                         .object(objectName)
-                        .stream(file.getInputStream(), file.getSize(), -1)
+                        .stream(file.getInputStream(), file.getSize(), -1L)
                         .contentType(file.getContentType())
                         .build()
         );
@@ -92,7 +92,7 @@ public class MinioStorageClient {
                 PutObjectArgs.builder()
                         .bucket(bucketName)
                         .object(objectName)
-                        .stream(inputStream, size, -1)
+                        .stream(inputStream, size, -1L)
                         .contentType(contentType)
                         .build()
         );
@@ -159,7 +159,7 @@ public class MinioStorageClient {
      *
      * @return 存储桶列表
      */
-    public List<Bucket> listBuckets() throws Exception {
+    public List<ListAllMyBucketsResult.Bucket> listBuckets() throws Exception {
         return client.listBuckets();
     }
 
