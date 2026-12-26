@@ -8,4 +8,12 @@ dependencies {
     // 本项目依赖
     api(project(":common:itsuka-spring-boot-starter"))
     compileOnly(project(":common:itsuka-redis-spring-boot-starter"))
+
+    // 测试依赖
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

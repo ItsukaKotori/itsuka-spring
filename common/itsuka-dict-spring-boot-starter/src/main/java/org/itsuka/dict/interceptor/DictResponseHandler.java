@@ -49,7 +49,11 @@ public class DictResponseHandler {
 
         // 处理数组类型
         if (responseObject.getClass().isArray()) {
-            Object[] array = (Object[]) responseObject;
+            // 基本类型数组（如 byte[]）内部不可能携带字典字段，直接原样返回，
+            // 否则 (Object[]) 强转会抛 ClassCastException（例如 springdoc 的 /v3/api-docs 响应）。
+            if (!(responseObject instanceof Object[] array)) {
+                return responseObject;
+            }
             Object[] resultArray = new Object[array.length];
             for (int i = 0; i < array.length; i++) {
                 resultArray[i] = processDictFields(array[i]);
